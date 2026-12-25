@@ -1,9 +1,22 @@
 // @ts-nocheck
+require("dotenv").config();
 const WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 
-const ROTATION = ["Eden Ambrossia storm", "Suslanger storms", "Uro boros"];
+const ROTATION = [
+  {
+    emoji: "🌿",
+    title: "Eden Ambrossia",
+  },
+  {
+    emoji: "🌪️",
+    title: "Suslanger Storms",
+  },
+  {
+    emoji: "🐍",
+    title: "Uro Boros",
+  },
+];
 
-// Rotation starts on December 25, 2026
 const START_DATE = "2026-12-25";
 const TIMEZONE = "Asia/Jerusalem";
 
@@ -34,10 +47,10 @@ async function main() {
   }
 
   const index = daysPassed % ROTATION.length;
-  const todayRotation = ROTATION[index];
+  const item = ROTATION[index];
 
   const message = {
-    content: `🌪️ **Today's Leveld Rotation**\n\n**${todayRotation}**`,
+    content: `**Today's Hirkalla quest is -**\n${item.emoji} ${item.title}`,
   };
 
   const response = await fetch(WEBHOOK_URL, {
@@ -47,12 +60,10 @@ async function main() {
   });
 
   if (!response.ok) {
-    throw new Error(
-      `Discord error: ${response.status} ${await response.text()}`,
-    );
+    throw new Error(`Discord error: ${response.status}`);
   }
 
-  console.log(`Successfully posted: ${todayRotation}`);
+  console.log(`Successfully posted: ${item.title}`);
 }
 
 main().catch((error) => {
