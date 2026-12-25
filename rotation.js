@@ -5,11 +5,11 @@ const WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 const ROTATION = [
   {
     emoji: "🌿",
-    title: "Eden Ambrossia",
+    title: "Eden Ambriosa",
   },
   {
     emoji: "🌪️",
-    title: "Suslanger Storms",
+    title: "Suslanger Storm",
   },
   {
     emoji: "🐍",
@@ -50,7 +50,7 @@ async function main() {
   const item = ROTATION[index];
 
   const message = {
-    content: `**Today's Hirkalla quest is -**\n${item.emoji} ${item.title}`,
+    content: `**Today's Hirkalla quest is: **\n${item.emoji} ${item.title}`,
   };
 
   const response = await fetch(WEBHOOK_URL, {
