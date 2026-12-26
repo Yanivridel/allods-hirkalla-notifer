@@ -80,7 +80,7 @@ async function main() {
   }
 
   const message = {
-    content: `**Today's Hirkalla quest is -**\n\n${item.emoji} ${item.title}`,
+    content: `**Today's Hirkalla quest is:**\n${item.emoji} ${item.title}`,
   };
 
   const response = await fetch(WEBHOOK_URL, {
