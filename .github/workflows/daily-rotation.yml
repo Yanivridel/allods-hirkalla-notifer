@@ -3,7 +3,6 @@ name: Daily Discord Rotation
 on:
   schedule:
     - cron: "7,22,37,52 8 * * *"
-      timezone: "Asia/Jerusalem"
   workflow_dispatch:
 
 concurrency:
